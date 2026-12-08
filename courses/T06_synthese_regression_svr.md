@@ -7,18 +7,18 @@ Ce document rassemble les fiches de synthèse des 6 points du Notebook 6 (module
 
 ### 1. À quoi ça sert ?
 
-Retrouver la droite ŷ = α + βx sans bibliothèque : β = Sxy / Sxx, α = ȳ − β·x̄.
+Retrouver la droite $\hat{y}$ = α + βx sans bibliothèque : β = Sxy / Sxx, α = ȳ − β·x̄.
 
 Vérifier que sklearn LinearRegression fait exactement ce calcul — la boîte noire n'a rien d'opaque.
 
 
 ### 2. Calcul manuel
 
-Sur les points du notebook : x̄ = 1,5 ; ȳ = 4,0000 ; Sxy = 10,0000 ; Sxx = 5,0 → β = 2,000000.
+**Sur les points du notebook** : x̄ = 1,5 ; ȳ = 4,0000 ; Sxy = 10,0000 ; Sxx = 5,0 → β = 2,000000.
 
 α = 4,0000 − 2,0000 × 1,5 = 1,000000 ; prédiction en x = 4 : 9,0000.
 
-Exercice P1 : sklearn donne coef = 2,000000 et intercept = 1,000000, prédiction 9,0000 — le crayon et la bibliothèque concordent au epsilon près.
+**Exercice P1** : sklearn donne coef = 2,000000 et intercept = 1,000000, prédiction 9,0000 — le crayon et la bibliothèque concordent au epsilon près.
 
 
 ### 3. Code Python
@@ -36,18 +36,18 @@ lin = LinearRegression().fit(X, y)    # coef_ and intercept_ must match
 
 ### 1. À quoi ça sert ?
 
-Passer de 1 à p variables : θ = (XᵀX)⁻¹Xᵀy, colonne constante en tête de la matrice X.
+**Passer de 1 à p variables** : θ = (XᵀX)⁻¹Xᵀy, colonne constante en tête de la matrice X.
 
 Comparer sa solution « au crayon » à celle de sklearn et surveiller le conditionnement de XᵀX.
 
 
 ### 2. Calcul manuel
 
-Exercice P2 : θ = [−0,016827, 0,446739, −0,023953, 0,017128] (constante en tête).
+**Exercice P2** : θ = [−0,016827, 0,446739, −0,023953, 0,017128] (constante en tête).
 
 sklearn intercept_, coef_ : −0,016827 et [0,446739, −0,023953, 0,017128] — écart : 1,36e-13.
 
-Conditionnement : 124 sur 4 colonnes (contre 8 avant) — 3 variables suffisent à retrouver les coefficients au epsilon près.
+**Conditionnement** : 124 sur 4 colonnes (contre 8 avant) — 3 variables suffisent à retrouver les coefficients au epsilon près.
 
 
 ### 3. Code Python
@@ -71,9 +71,9 @@ Diagnostiquer la colinéarité avec le VIF avant de raconter une histoire avec l
 
 ### 2. Calcul manuel
 
-Exercice P3 sur housing : VIF Latitude 9,38 ; Longitude 9,05 ; AveRooms 8,74 ; AveBedrms 7,40 — quatre variables colinéaires.
+**Exercice P3 sur housing** : VIF Latitude 9,38 ; Longitude 9,05 ; AveRooms 8,74 ; AveBedrms 7,40 — quatre variables colinéaires.
 
-MedInc : +0,832 écart-type de valeur médiane par écart-type de revenu médian — la variable réellement défendable.
+**MedInc** : +0,832 écart-type de valeur médiane par écart-type de revenu médian — la variable réellement défendable.
 
 Coefficients instables (AveOccup −0,0298, Population −0,0087) : des signes qui n'ont rien de structurel.
 
@@ -92,18 +92,18 @@ print(pd.Series(lin.coef_, index=feature_names).sort_values())
 
 ### 1. À quoi ça sert ?
 
-Pénaliser la norme des coefficients pour stabiliser l'estimation (Ridge) ou éliminer des variables (Lasso).
+Pénaliser la norme des coefficients pour stabiliser l'estimation (**Ridge**) ou éliminer des variables (**Lasso**).
 
-Régler alpha en validation : trop faible, rien ne se passe ; trop fort, on jette du signal avec le bruit.
+**Régler `alpha` en validation** : trop faible, rien ne se passe ; trop fort, on jette du signal avec le bruit.
 
 
 ### 2. Calcul manuel
 
-Exercice P4 (11 colonnes dont 3 colonnes de bruit) : alpha=0,001 → 11/11 coefficients non nuls, R2 test 0,5911.
+Exercice P4 (11 colonnes dont 3 colonnes de bruit) : `alpha`=0,001 → 11/11 coefficients non nuls, $R^2$ test 0,5911.
 
-alpha=0,01 → 7/11 non nuls, les 3 bruits annulés, R2 test 0,5857 ; alpha=0,05 → 4/11 non nuls, R2 test 0,5234.
+`alpha`=0,01 → 7/11 non nuls, les 3 bruits annulés, $R^2$ test 0,5857 ; `alpha`=0,05 → 4/11 non nuls, $R^2$ test 0,5234.
 
-alpha = 0,01 est le point d'équilibre : il annule exactement les colonnes de bruit sans casser le signal.
+`alpha` = 0,01 est le point d'équilibre : il annule exactement les colonnes de bruit sans casser le signal.
 
 
 ### 3. Code Python
@@ -121,18 +121,18 @@ for a in [0.001, 0.01, 0.05]:            # sweep the penalty
 
 ### 1. À quoi ça sert ?
 
-La SVR n'apprend que ce qui sort du tube de largeur ε autour de la prédiction : les erreurs plus petites que ε sont gratuites.
+La **SVR** n'apprend que ce qui sort du tube de largeur ε autour de la prédiction : les erreurs plus petites que ε sont gratuites.
 
-Régler ε et C : le tube décide quels points deviennent vecteurs de support (SV), donc la mémoire et le coût du modèle.
+**Régler ε et C** : le tube décide quels points deviennent **vecteurs de support** (SV), donc la mémoire et le coût du modèle.
 
 
 ### 2. Calcul manuel
 
-Exercice P5 : ε=0,0 → R2 test 0,7562 avec 100,0 % de SV ; ε=0,1 → R2 0,7580, SV 79,9 %.
+**Exercice P5** : ε=0,0 → $R^2$ test 0,7562 avec 100,0 % de SV ; ε=0,1 → $R^2$ 0,7580, SV 79,9 %.
 
-ε=0,3 → R2 0,7558, SV 46,6 % ; ε=0,6 → R2 0,7460, SV 22,7 % — le pourcentage de SV décroît régulièrement, le R2 presque pas.
+ε=0,3 → $R^2$ 0,7558, SV 46,6 % ; ε=0,6 → $R^2$ 0,7460, SV 22,7 % — le pourcentage de SV décroît régulièrement, le $R^2$ presque pas.
 
-Figure : outputs/06_exercice_tube.png — le tube dessine le compromis précision / parcimonie.
+**Figure** : outputs/06_exercice_tube.png — le tube dessine le compromis **précision** / parcimonie.
 
 
 ### 3. Code Python
@@ -150,18 +150,18 @@ for eps in [0.0, 0.1, 0.3, 0.6]:         # widen the epsilon tube
 
 ### 1. À quoi ça sert ?
 
-Choisir le modèle selon la régularité du lien : si la pente change selon la région, un linéaire ne peut pas suivre.
+**Choisir le modèle selon la régularité du lien** : si la pente change selon la région, un linéaire ne peut pas suivre.
 
-Comparer les modèles sur les mêmes métriques (R², MAE, RMSE) et sur des données standardisées pour le noyau RBF.
+Comparer les modèles sur les mêmes métriques ($R^2$, **MAE**, **RMSE**) et sur des données standardisées pour le ****noyau** RBF**.
 
 
 ### 2. Calcul manuel
 
-Exercice P6 (housing, échantillon) : le linéaire s'arrête à R2 = 0,5912 — impossible de produire une pente qui change selon la région.
+Exercice P6 (housing, échantillon) : le linéaire s'arrête à $R^2$ = 0,5912 — impossible de produire une pente qui change selon la région.
 
-SVR RBF : R2 = 0,7692 ; MAE = 0,3609 ; RMSE = 0,5523 — sa pente est différente à San Francisco et à Bakersfield.
+**SVR RBF** : $R^2$ = 0,7692 ; **MAE** = 0,3609 ; **RMSE** = 0,5523 — sa pente est différente à San Francisco et à Bakersfield.
 
-Leçon P7 : un R2 de 0,90 n'est pas « deux fois mieux » qu'un R2 de 0,45 — c'est une part de variance captée, pas une qualité linéaire.
+**Leçon P7** : un $R^2$ de 0,90 n'est pas « deux fois mieux » qu'un $R^2$ de 0,45 — c'est une part de variance captée, pas une qualité linéaire.
 
 
 ### 3. Code Python
